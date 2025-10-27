@@ -173,11 +173,11 @@ class PracticeSession {
         // Update counts
         if (isCorrect) {
             this.correctCount++;
-            this.feedback.textContent = '✓ Correct!';
+            this.feedback.textContent = 'Correct!';
             this.feedback.className = 'feedback correct';
         } else {
             this.incorrectCount++;
-            this.feedback.textContent = `✗ Incorrect. The correct spelling is: ${this.currentWord.word}`;
+            this.feedback.textContent = `Incorrect. The correct spelling is: ${this.currentWord.word}`;
             this.feedback.className = 'feedback incorrect';
         }
 

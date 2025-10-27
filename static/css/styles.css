@@ -208,7 +208,8 @@ h1, h2, h3, h4, h5, h6 {
     padding: var(--spacing-lg);
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
+    justify-content: center;
+    text-align: center;
     box-shadow: var(--shadow-md);
     transition: all var(--transition-normal);
     cursor: default;
@@ -577,10 +578,8 @@ h1, h2, h3, h4, h5, h6 {
     width: 120px;
     height: 120px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-xs);
     cursor: pointer;
     transition: all var(--transition-normal);
     box-shadow: var(--shadow-cyan);
@@ -596,17 +595,12 @@ h1, h2, h3, h4, h5, h6 {
     transform: scale(0.95);
 }
 
-.audio-icon {
-    font-size: 2.5rem;
-    line-height: 1;
-}
-
 .audio-text {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.875rem;
+    font-weight: 700;
     color: var(--dark-blue-900);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
 }
 
 .input-group {
@@ -676,8 +670,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .completion-animation h2 {
     font-size: 2rem;
-    margin-top: var(--spacing-md);
     color: var(--cyan-500);
+    animation: bounceIn 0.8s ease;
 }
 
 .completion-stats {

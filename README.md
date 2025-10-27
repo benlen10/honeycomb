@@ -173,6 +173,8 @@ uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ### Database
 The SQLite database (`spelling.db`) is automatically created on first run. To reset the database, simply delete the file and restart the application.
 
+**Privacy Note**: The database file is excluded from version control via `.gitignore`. Your personal spelling words and practice statistics remain local and private.
+
 ## Future Enhancements
 
 Potential features to add:
