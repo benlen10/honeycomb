@@ -208,8 +208,8 @@ __marimo__/
 
 # Spelling Practice App - User Data
 # DO NOT commit user's personal spelling words and practice statistics
-spelling.db
-spelling.db.backup*
+spelling_practice.db
+spelling_practice.db.backup*
 *.db
 *.sqlite
 *.sqlite3
@@ -217,5 +217,13 @@ spelling.db.backup*
 *.db-shm
 *.db-wal
 *.backup
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# NLTK downloaded data
+nltk_data/
 
 CLAUDE.md
