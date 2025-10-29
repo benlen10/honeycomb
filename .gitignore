@@ -206,14 +206,16 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-claude.md
-
 # Spelling Practice App - User Data
 # DO NOT commit user's personal spelling words and practice statistics
 spelling.db
+spelling.db.backup*
 *.db
 *.sqlite
 *.sqlite3
 *-journal
 *.db-shm
 *.db-wal
+*.backup
+
+CLAUDE.md
