@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spelling Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">Spelling Practice</h1>
+            <div class="header-actions">
+                <button id="addWordsBtn" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 5V15M5 10H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Add Words
+                </button>
+                <button id="startSessionBtn" class="btn btn-accent">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 4L14 10L6 16V4Z" fill="currentColor"/>
+                    </svg>
+                    Start Session
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home View -->
+            <div id="homeView" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Words</div>
+                        <div class="stat-value" id="totalWords">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Words Mastered</div>
+                        <div class="stat-value" id="wordsMastered">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Practice Sessions</div>
+                        <div class="stat-value" id="totalSessions">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Overall Accuracy</div>
+                        <div class="stat-value" id="overallAccuracy">0%</div>
+                    </div>
+                </div>
+
+                <div class="word-list-section">
+                    <h2>Your Words</h2>
+                    <div id="wordList" class="word-list"></div>
+                </div>
+
+                <div class="session-history-section">
+                    <h2>Recent Sessions</h2>
+                    <div id="sessionHistory" class="session-history"></div>
+                </div>
+            </div>
+
+            <!-- Practice Session View -->
+            <div id="sessionView" class="view">
+                <div class="session-container">
+                    <div class="session-stats">
+                        <div class="session-stat">
+                            <span class="session-stat-label">Words:</span>
+                            <span id="sessionWordsCount">0</span>
+                        </div>
+                        <div class="session-stat">
+                            <span class="session-stat-label">Accuracy:</span>
+                            <span id="sessionAccuracy">0%</span>
+                        </div>
+                        <div class="session-stat">
+                            <span class="session-stat-label">Correct:</span>
+                            <span id="sessionCorrect">0</span>/<span id="sessionTotal">0</span>
+                        </div>
+                    </div>
+
+                    <div class="practice-card">
+                        <div id="phoneticDisplay" class="phonetic-display"></div>
+
+                        <div id="inputSection" class="input-section">
+                            <button id="playAudioBtn" class="btn btn-audio">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M15.54 8.46C16.4774 9.39764 17.0039 10.6692 17.0039 11.995C17.0039 13.3208 16.4774 14.5924 15.54 15.53M19.07 4.93C20.9447 6.80528 21.9979 9.34836 21.9979 12C21.9979 14.6516 20.9447 17.1947 19.07 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Play Word
+                            </button>
+
+                            <input
+                                type="text"
+                                id="spellingInput"
+                                class="spelling-input"
+                                placeholder="Type the spelling..."
+                                autocomplete="off"
+                                spellcheck="false"
+                            >
+
+                            <button id="submitBtn" class="btn btn-accent">Submit</button>
+                        </div>
+
+                        <div id="feedbackSection" class="feedback-section"></div>
+                    </div>
+
+                    <button id="endSessionBtn" class="btn btn-secondary">End Session</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Words Modal -->
+    <div id="addWordsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Words</h2>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label for="wordInput">Enter words (one per line):</label>
+                <textarea
+                    id="wordInput"
+                    class="word-textarea"
+                    placeholder="unfortunately&#10;mischievous&#10;accommodate&#10;definitely"
+                    rows="10"
+                ></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelAddBtn" class="btn btn-secondary">Cancel</button>
+                <button id="confirmAddBtn" class="btn btn-primary">Add Words</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Results Modal -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Session Complete!</h2>
+                <button class="modal-close" id="closeResultsBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="resultsContent" class="results-content"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="closeResultsOkBtn" class="btn btn-primary">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
